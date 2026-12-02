@@ -1,1 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi App Financiera</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 40px; text-align: center; }
+        .caja { background: white; padding: 20px; border-radius: 10px; max-width: 400px; margin: auto; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        input { padding: 10px; width: 80%; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #218838; }
+        h2 { color: #333; }
+    </style>
+</head>
+<body>
+
+<div class="caja">
+    <h2>Control de Saldo</h2>
+    <p>Saldo actual: $<span id="saldo">0</span></p>
+    <input type="number" id="monto" placeholder="Ingresa un monto">
+    <br>
+    <button onclick="agregar()">Sumar Ingreso</button>
+</div>
+
+<script>
+    let saldoTotal = 0;
+    function agregar() {
+        let valor = Number(document.getElementById("monto").value);
+        saldoTotal = saldoTotal + valor;
+        document.getElementById("saldo").innerText = saldoTotal;
+        document.getElementById("monto").value = "";
+    }
+</script>
+
+</body>
+</html>
 
