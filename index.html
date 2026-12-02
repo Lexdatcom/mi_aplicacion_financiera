@@ -2,36 +2,41 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi App Financiera</title>
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 40px; text-align: center; }
-        .caja { background: white; padding: 20px; border-radius: 10px; max-width: 400px; margin: auto; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
-        input { padding: 10px; width: 80%; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
-        button { padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
-        button:hover { background-color: #218838; }
-        h2 { color: #333; }
-    </style>
+    <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
-<div class="caja">
-    <h2>Control de Saldo</h2>
-    <p>Saldo actual: $<span id="saldo">0</span></p>
-    <input type="number" id="monto" placeholder="Ingresa un monto">
-    <br>
-    <button onclick="agregar()">Sumar Ingreso</button>
+<div class="contenedor">
+    <h1>Gestor Financiero</h1>
+    
+    <div class="tarjeta-saldo">
+        <span>Saldo Disponible</span>
+        <h2 id="saldo">$0</h2>
+        <div class="resumen">
+            <div class="ingreso-txt">Ingresos: <span id="total-ingresos">$0</span></div>
+            <div class="gasto-txt">Gastos: <span id="total-gastos">$0</span></div>
+        </div>
+    </div>
+
+    <div class="formulario">
+        <input type="text" id="concepto" placeholder="Concepto (ej. Salario, Almuerzo)">
+        <input type="number" id="monto" placeholder="Monto ($)">
+        <select id="tipo">
+            <option value="ingreso">Ingreso (+)</option>
+            <option value="gasto">Gasto (-)</option>
+        </select>
+        <button onclick="registrarMovimiento()">Registrar Movimiento</button>
+    </div>
+
+    <h3>Historial de Movimientos</h3>
+    <ul id="lista-movimientos"></ul>
+    
+    <button class="btn-borrar" onclick="limpiarTodo()">Borrar Historial</button>
 </div>
 
-<script>
-    let saldoTotal = 0;
-    function agregar() {
-        let valor = Number(document.getElementById("monto").value);
-        saldoTotal = saldoTotal + valor;
-        document.getElementById("saldo").innerText = saldoTotal;
-        document.getElementById("monto").value = "";
-    }
-</script>
-
+<script src="app.js"></script>
 </body>
 </html>
 

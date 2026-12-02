@@ -1,0 +1,85 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #eef2f5;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.contenedor {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+h1 { text-align: center; color: #1e293b; margin-top: 0; }
+
+.tarjeta-saldo {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.tarjeta-saldo h2 { font-size: 32px; margin: 10px 0; }
+
+.resumen {
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 10px;
+    font-size: 14px;
+}
+
+.ingreso-txt { color: #4ade80; font-weight: bold; }
+.gasto-txt { color: #f87171; font-weight: bold; }
+
+.formulario { display: flex; flex-direction: column; gap: 10px; }
+
+input, select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button {
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover { background-color: #1d4ed8; }
+
+ul { list-style: none; padding: 0; max-height: 250px; overflow-y: auto; }
+
+li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 15px;
+}
+
+.item-ingreso { border-left: 4px solid #22c55e; }
+.item-gasto { border-left: 4px solid #ef4444; }
+
+.btn-borrar {
+    background-color: #94a3b8;
+    width: 100%;
+    margin-top: 10px;
+    font-size: 13px;
+    padding: 8px;
+}
+.btn-borrar:hover { background-color: #64748b; }
